@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Solar System</title>
+  <style>
+  body {
+    background: #0a0a1a;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+  }
+  
+  #canvas {
+    border: 2px solid #222;
+    border-radius: 8px;
+  }
+  
+  </style>
+</head>
+<body>
+  <canvas id="canvas" width="400" height="500"></canvas>
+</body>
+<script>
+const canvas = document.getElementById("canvas");
+const ctx = canvas.getContext("2d");
+
+const centerX = 200;
+const centerY = 250;
+const orbitRadius = [110, 150, 200]
+const dotRadius = 8;
+const speed = [0.04, 0.02, 0.015]
+const color  = ["#8C8C8C", "#E6C27A", "#2A7FFF"]
+let dotX = [0, 0, 0]
+let dotY = [0, 0, 0]
+
+let angle = [0, 0, 0]
+function draw() {
+  //  Clear Frame  //
+  ctx.clearRect(0, 0, 600, 600)
+  
+  //  Sun  //
+  ctx.beginPath();
+  ctx.arc(centerX, centerY, 14, 0, Math.PI*2);
+  ctx.fillStyle = "orange";
+  ctx.fill();
+  
+  //  Draw Orbit  //
+  for (let i = 0; i < orbitRadius.length; i++) {
+    ctx.beginPath();
+    ctx.arc(centerX, centerY, orbitRadius[i], 0, Math.PI*2);
+    ctx.strokeStyle = "#332";
+    ctx.lineWidth = 0.5;
+    ctx.stroke();
+  }
+  
+  //  Calculate  //
+  for (let i = 0; i < angle.length; i++) {
+    dotX[i] = centerX + orbitRadius[i] * Math.cos(angle[i]);
+    dotY[i] = centerY + orbitRadius[i] * Math.sin(angle[i]);
+    angle[i] += speed[i];
+  }
+    
+  //  Draw Planets  //
+  for (let i = 0; i < orbitRadius.length; i++) {
+    ctx.beginPath()
+    ctx.arc(dotX[i], dotY[i], dotRadius, 0, Math.PI*2);
+    ctx.fillStyle = color[i];
+    ctx.fill()
+   }
+  
+  requestAnimationFrame(draw);
+}
+draw();
+</script>
+</html>
